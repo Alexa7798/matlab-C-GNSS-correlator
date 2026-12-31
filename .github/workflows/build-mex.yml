@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: matlab-actions/setup-matlab@v3
         with:
-          release: R2020a
+          release: R2020b
       - name: Compile and try the binary
         uses: matlab-actions/run-command@v3
         with:
