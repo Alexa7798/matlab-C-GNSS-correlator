@@ -1,0 +1,26 @@
+name: Build corrMex
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false        # one failing system does not stop the others
+      matrix:
+        os: [ubuntu-22.04, windows-2022, macos-15-intel, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: matlab-actions/setup-matlab@v3
+        with:
+          release: R2018a
+      - name: Compile and try the binary
+        uses: matlab-actions/run-command@v3
+        with:
+          command: >
+            mex('-O','corrMex.c');
+            corrMex(zeros(2,8,'int8'),0,4,0,0,0,0.1,ones(1,1025,'single'),0.25,0,0,0,single([]));
+            disp('corrMex OK')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrMex-${{ matrix.os }}
+          path: corrMex.mex*
